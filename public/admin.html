@@ -1,0 +1,23 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Administração | NOIR BARBER</title><link rel="stylesheet" href="style.css"><style>
+.admin-wrap{max-width:1100px;margin:50px auto;padding:24px;color:#eee}.admin-panel{background:#171717;border:1px solid #9b7b43;padding:22px;margin:18px 0;border-radius:10px}.admin-panel input,.admin-panel select{padding:12px;background:#222;color:white;border:1px solid #555;margin:5px;max-width:100%}.admin-panel button{padding:11px 16px;background:#b99556;border:0;cursor:pointer;margin:5px}.admin-panel table{width:100%;border-collapse:collapse}.admin-panel td,.admin-panel th{padding:10px;border-bottom:1px solid #444;text-align:left}.admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}.admin-note{color:#cbb27d}
+</style></head><body><main class="admin-wrap"><h1>NOIR BARBER — Administração</h1><section class="admin-panel" id="login"><h2>Acesso restrito</h2><input type="password" id="password" placeholder="Senha administrativa"><button id="loginBtn">Entrar</button><p id="message" class="admin-note"></p></section><div id="dashboard" hidden>
+<section class="admin-panel"><h2>Agendamentos</h2><button id="refresh">Atualizar lista</button><div style="overflow:auto"><table><thead><tr><th>Cliente</th><th>Telefone</th><th>Serviço</th><th>Barbeiro</th><th>Data</th><th>Horário</th><th>Valor</th><th>Status</th><th></th></tr></thead><tbody id="appointments"></tbody></table></div></section>
+<section class="admin-panel"><h2>Preços e duração dos serviços</h2><div id="services"></div></section>
+<section class="admin-panel" id="barberPanel"><h2>Cadastro e gerenciamento de barbeiros</h2>
+<form id="barberForm">
+<input type="hidden" id="barberId">
+<div class="admin-grid">
+<label>Nome completo<input id="barberName" required placeholder="Nome do profissional"></label>
+<label>Telefone<input id="barberPhone" type="tel" placeholder="(45) 99999-9999"></label>
+<label>Foto de perfil<input id="barberPhotoFile" type="file" accept="image/png,image/jpeg,image/webp"><input id="barberPhoto" type="text" placeholder="Ou cole a URL da foto"></label>
+<label>Status<select id="barberActive"><option value="1">Ativo</option><option value="0">Inativo</option></select></label>
+</div>
+<label>Apresentação profissional<textarea id="barberBio" rows="3" placeholder="Conte um pouco sobre o profissional"></textarea></label>
+<label>Especialidades (separe por vírgulas)<input id="barberSpecialties" placeholder="Degradê, barba, platinado"></label>
+<p><b>Serviços realizados</b></p><div id="barberServiceChoices" class="admin-grid"></div>
+<p><b>Dias e horários de atendimento</b></p><div id="barberSchedule" class="admin-grid"></div>
+<button type="submit">Salvar barbeiro</button><button type="button" id="cancelBarberEdit">Limpar formulário</button><p class="admin-note" id="barberFeedback"></p>
+</form><hr><h3>Profissionais cadastrados</h3><div id="barbers"></div></section>
+<section class="admin-panel"><h2>Feriados e datas de fechamento</h2><div class="admin-grid"><input id="holidayName" placeholder="Nome / motivo"><input type="date" id="holidayDate"><select id="holidayType"><option value="especial">Especial</option><option value="nacional">Nacional</option><option value="estadual">Estadual</option><option value="municipal">Municipal</option></select><button id="addHoliday">Cadastrar fechamento</button></div><p class="admin-note">A data cadastrada ficará fechada. Para liberar um feriado, use a opção liberado na API administrativa.</p></section>
+<section class="admin-panel"><h2>Bloqueio de agenda</h2><div class="admin-grid"><input type="date" id="blockDate"><input id="blockReason" placeholder="Motivo"><select id="blockBarber"><option value="">Toda a barbearia</option></select><input type="time" id="blockStart"><input type="time" id="blockEnd"><button id="addBlock">Bloquear data/horário</button></div></section>
+</div></main><script src="admin.js"></script></body></html>

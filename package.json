@@ -1,0 +1,12 @@
+{
+  "name": "noir-barber",
+  "version": "1.0.0",
+  "description": "Sistema de agendamento e gestão da NOIR BARBER",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "sqlite3": "^5.1.7"
+  }
+}
